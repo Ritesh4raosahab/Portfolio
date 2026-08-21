@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ritesh — Java &amp; Spring Boot Developer</title>
+<title>Ritesh Yadav — Java &amp; Spring Boot Developer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -151,7 +151,7 @@
   }
   .eyebrow::before{content:"●"; font-size:8px;}
   h1.name{
-    font-family:'Sora',sans-serif; font-weight:800; font-size:56px; line-height:1;
+    font-family:'Sora',sans-serif; font-weight:800; font-size:clamp(34px,5vw,54px); line-height:1.02;
     letter-spacing:-.02em;
     background:linear-gradient(120deg,#fff 40%, var(--spring) 105%);
     -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
@@ -205,6 +205,7 @@
   .exp-card.open .exp-plus{transform:rotate(45deg); border-color:var(--spring); color:var(--spring);}
   .exp-body{max-height:0; overflow:hidden; transition:max-height .3s ease;}
   .exp-card.open .exp-body{max-height:300px; margin-top:16px;}
+  .path-card.open .exp-body{max-height:640px;}
   .exp-body ul{padding-left:18px; display:flex; flex-direction:column; gap:7px;}
   .exp-body li{font-size:13.5px; color:#b7bfc9; line-height:1.5;}
   .exp-body .chips{display:flex; flex-wrap:wrap; gap:6px; margin-top:12px;}
@@ -243,14 +244,36 @@
   .dep-tag::before{content:"◆ "; color:var(--java); font-size:8px;}
 
   /* ---------- CERTIFICATIONS ---------- */
-  .cert-grid{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
+  .cert-grid{display:grid; grid-template-columns:1fr 1fr 1fr; gap:14px;}
   .cert-card{
     background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:18px 20px;
-    display:flex; flex-direction:column; gap:6px;
+    display:flex; flex-direction:column; gap:6px; transition:.15s;
   }
-  .cert-card .cyear{font-family:'JetBrains Mono',monospace; font-size:10.5px; color:var(--java);}
-  .cert-card h4{font-family:'Sora',sans-serif; font-size:14.5px;}
-  .cert-card .issuer{font-size:12px; color:var(--muted);}
+  .cert-card:hover{border-color:var(--java);}
+  .cert-card .cyear{font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--java); letter-spacing:.03em;}
+  .cert-card h4{font-family:'Sora',sans-serif; font-size:14px; line-height:1.35;}
+  .cert-card .issuer{font-size:11.5px; color:var(--muted); line-height:1.4;}
+  .cert-link{
+    margin-top:6px; font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--spring);
+    text-decoration:none; border-top:1px dashed var(--line); padding-top:8px;
+  }
+  .cert-link:hover{text-decoration:underline;}
+
+  .path-card{border-color:rgba(232,130,60,.35);}
+  .path-list{display:flex; flex-direction:column; gap:0; list-style:none; padding:0; margin-top:2px;}
+  .path-list li{
+    display:flex; align-items:center; gap:12px; padding:9px 0; border-bottom:1px solid var(--line);
+    font-size:13px; color:#c4cbd4;
+  }
+  .path-list li:last-child{border-bottom:none;}
+  .path-list li span:first-child{flex:1;}
+  .path-list li .pdate{
+    font-family:'JetBrains Mono',monospace; font-size:10.5px; color:var(--muted-2); flex-shrink:0;
+  }
+  .path-list li a{
+    color:var(--spring); text-decoration:none; font-family:'JetBrains Mono',monospace; font-size:12px; flex-shrink:0;
+  }
+  .path-list li a:hover{text-decoration:underline;}
 
   /* ---------- EDUCATION extra styling reuses exp-card ---------- */
   .score-badge{
@@ -308,12 +331,16 @@
 
   footer.credit{text-align:center; padding:26px 0 10px; font-size:11px; color:var(--muted-2); font-family:'JetBrains Mono',monospace;}
 
+  @media (max-width:1100px){
+    .cert-grid{grid-template-columns:1fr 1fr;}
+  }
   @media (max-width:900px){
     .sidebar{display:none;}
     .hero{flex-direction:column;}
     .hero-photo{width:100%; height:220px;}
     h1.name{font-size:38px;}
-    .skill-groups, .cert-grid{grid-template-columns:1fr;}
+    .skill-groups{grid-template-columns:1fr;}
+    .cert-grid{grid-template-columns:1fr;}
     .orbit-wrap{transform:scale(.72);}
   }
 
@@ -408,9 +435,9 @@
 <!-- SIDEBAR -->
 <aside class="sidebar">
   <div class="brand fade-in" style="animation-delay:.05s">
-    <div class="brand-avatar"><img src="assets/ritesh.jpg" alt="Ritesh"></div>
+    <div class="brand-avatar"><img src="assets/ritesh.jpg" alt="Ritesh Yadav"></div>
     <div>
-      <div class="brand-name">Ritesh</div>
+      <div class="brand-name">Ritesh Yadav</div>
       <div class="brand-role">Java &amp; Spring Boot Dev</div>
     </div>
   </div>
@@ -422,7 +449,7 @@
     <a class="nav-item" href="#education" data-sec="education"><span class="ni-left"><span class="dot"></span>EDUCATION</span><span class="tag">B.TECH</span></a>
     <a class="nav-item" href="#projects" data-sec="projects"><span class="ni-left"><span class="dot"></span>PROJECTS</span><span class="tag">1</span></a>
     <a class="nav-item" href="#skills" data-sec="skills"><span class="ni-left"><span class="dot"></span>TECH STACK</span><span class="tag">18</span></a>
-    <a class="nav-item" href="#certs" data-sec="certs"><span class="ni-left"><span class="dot"></span>CERTIFICATIONS</span><span class="tag">4</span></a>
+    <a class="nav-item" href="#certs" data-sec="certs"><span class="ni-left"><span class="dot"></span>CERTIFICATIONS</span><span class="tag">20</span></a>
     <a class="nav-item" href="#contact" data-sec="contact"><span class="ni-left"><span class="dot"></span>CONTACT</span><span class="tag">✦</span></a>
   </nav>
 
@@ -466,22 +493,23 @@
         <div class="hero-photo"><img src="assets/ritesh.jpg" alt="Ritesh — portrait"></div>
         <div class="hero-main">
           <div class="eyebrow">AVAILABLE FOR ENTRY-LEVEL ROLES</div>
-          <h1 class="name">RITESH</h1>
+          <h1 class="name">RITESH YADAV</h1>
           <div class="tags">
             <span class="tag-pill"><b>◆</b> JAVA &amp; SPRING BOOT DEVELOPER</span>
             <span class="tag-pill">LUCKNOW, UP</span>
             <span class="tag-pill">CSE UNDERGRAD · AKTU '27</span>
-            <span class="tag-pill">FULL-STACK FRESHER</span>
+            <span class="tag-pill">20 AI/CLOUD CREDENTIALS</span>
           </div>
           <p class="hero-desc">
             Computer Science &amp; Engineering undergraduate with hands-on <b>Java Spring Boot</b> training
             and real experience shipping a full-stack web app. Comfortable across <b>Spring MVC, Spring Data JPA,
-            MySQL, Thymeleaf</b> and <b>Bootstrap</b> — looking for an entry-level Java Developer / Software
-            Developer role to build on that foundation.
+            MySQL, Thymeleaf</b> and <b>Bootstrap</b> — and has stacked up <b>20 credentials</b> in AI, generative AI
+            and cybersecurity from Google Cloud, TCS iON, Cisco and IBM. Looking for an entry-level Java Developer /
+            Software Developer role to build on that foundation.
           </p>
           <div class="stat-row">
             <div class="stat-card"><div class="num">45-Day</div><div class="lbl">HANDS-ON SPRING BOOT TRAINING</div></div>
-            <div class="stat-card"><div class="num">4</div><div class="lbl">CERTIFICATIONS EARNED</div></div>
+            <div class="stat-card"><div class="num">20</div><div class="lbl">CREDENTIALS EARNED</div></div>
             <div class="stat-card"><div class="num">72%</div><div class="lbl">B.TECH SCORE SO FAR</div></div>
           </div>
         </div>
@@ -687,29 +715,109 @@
     <section id="certs" class="reveal">
       <div class="msg">
         <div class="av">R</div>
-        <p>4 certifications completed alongside coursework.</p>
+        <p>20 credentials — 10 standalone certifications, plus a completed 9-course IBM SkillsBuild learning path (+ capstone badge) on generative AI.</p>
       </div>
+
+      <!-- Learning path (expandable, like an experience card) -->
+      <div class="exp-card path-card" onclick="this.classList.toggle('open')">
+        <div class="exp-head">
+          <div>
+            <div class="exp-title">IBM SkillsBuild — Generative AI in Action <span class="score-badge">9 courses + badge</span></div>
+            <div class="exp-sub"><span class="role">Completed learning path</span> · 25–29 Nov 2024</div>
+          </div>
+          <div class="exp-plus">+</div>
+        </div>
+        <div class="exp-body">
+          <ul class="path-list">
+            <li><span>Getting Started with Artificial Intelligence</span><span class="pdate">25 Nov 2024</span><a href="assets/certificates/Getting_Started_with_AI_IBM.pdf" target="_blank" onclick="event.stopPropagation()">↗</a></li>
+            <li><span>Introduction to Large Language Models</span><span class="pdate">25 Nov 2024</span><a href="assets/certificates/Intro_to_LLMs_IBM.pdf" target="_blank" onclick="event.stopPropagation()">↗</a></li>
+            <li><span>Mastering the Art of Prompting</span><span class="pdate">25 Nov 2024</span><a href="assets/certificates/Mastering_the_Art_of_Prompting_IBM.pdf" target="_blank" onclick="event.stopPropagation()">↗</a></li>
+            <li><span>Information-Seeking Behaviors: Conduct Good Searches</span><span class="pdate">26 Nov 2024</span><a href="assets/certificates/Info_Seeking_Behaviors_IBM.pdf" target="_blank" onclick="event.stopPropagation()">↗</a></li>
+            <li><span>Problem Solving — Course Introduction</span><span class="pdate">26 Nov 2024</span><a href="assets/certificates/Problem_Solving_Intro_IBM.pdf" target="_blank" onclick="event.stopPropagation()">↗</a></li>
+            <li><span>Learning Journey Overview: Generative AI in Action</span><span class="pdate">28 Nov 2024</span><a href="assets/certificates/Learning_Journey_Overview_GenAI_IBM.pdf" target="_blank" onclick="event.stopPropagation()">↗</a></li>
+            <li><span>Crafting Precision Prompts with Generative AI</span><span class="pdate">28 Nov 2024</span><a href="assets/certificates/Crafting_Precision_Prompts_IBM.pdf" target="_blank" onclick="event.stopPropagation()">↗</a></li>
+            <li><span>Introduction to Generative AI</span><span class="pdate">29 Nov 2024</span><a href="assets/certificates/Introduction_to_Generative_AI_IBM.pdf" target="_blank" onclick="event.stopPropagation()">↗</a></li>
+            <li><span>Coding Simplified with Generative AI</span><span class="pdate">29 Nov 2024</span><a href="assets/certificates/Coding_Simplified_with_GenAI_IBM.pdf" target="_blank" onclick="event.stopPropagation()">↗</a></li>
+          </ul>
+          <div class="chips">
+            <span class="chip">Capstone badge</span>
+          </div>
+          <a class="cert-link" style="display:inline-block;" href="assets/certificates/Generative_AI_in_Action_Badge_IBM.pdf" target="_blank" onclick="event.stopPropagation()">View "Generative AI in Action" badge (issued 29 Nov 2024) ↗</a>
+        </div>
+      </div>
+
       <div class="cert-grid">
+
         <div class="cert-card">
-          <div class="cyear">GOOGLE / COURSERA · 2026</div>
+          <div class="cyear">GOOGLE CLOUD / COURSERA · JUN 2026</div>
+          <h4>Introduction to Generative AI</h4>
+          <div class="issuer">Google Cloud Training</div>
+          <a class="cert-link" href="assets/certificates/Introduction_to_Generative_AI.pdf" target="_blank">View credential ↗</a>
+        </div>
+
+        <div class="cert-card">
+          <div class="cyear">GOOGLE / COURSERA · JUN 2026</div>
           <h4>Introduction to AI</h4>
-          <div class="issuer">Verified credential</div>
+          <div class="issuer">Amanda Brophy, Global Director, Google Career Certificates</div>
+          <a class="cert-link" href="assets/certificates/Introduction_to_AI.pdf" target="_blank">View credential ↗</a>
         </div>
+
         <div class="cert-card">
-          <div class="cyear">GOOGLE / COURSERA · 2026</div>
+          <div class="cyear">GOOGLE / COURSERA · APR 2026</div>
           <h4>Crash Course on Python</h4>
-          <div class="issuer">Verified credential</div>
+          <div class="issuer">Google</div>
+          <a class="cert-link" href="assets/certificates/Crash_Course_on_Python.pdf" target="_blank">View credential ↗</a>
         </div>
+
         <div class="cert-card">
-          <div class="cyear">CISCO NETWORKING ACADEMY · 2026</div>
+          <div class="cyear">CISCO NETWORKING ACADEMY · JUN 2026</div>
           <h4>Python Essentials 1</h4>
-          <div class="issuer">Verified credential</div>
+          <div class="issuer">Python Institute · Lynn Bloomer, Director</div>
+          <a class="cert-link" href="assets/certificates/Python_Essentials_1.pdf" target="_blank">View credential ↗</a>
         </div>
+
         <div class="cert-card">
-          <div class="cyear">IBM SKILLSBUILD · 2024</div>
-          <h4>Getting Started with Artificial Intelligence</h4>
-          <div class="issuer">Verified credential</div>
+          <div class="cyear">GOOGLE CLOUD</div>
+          <h4>Google Cloud Cybersecurity Certificate</h4>
+          <div class="issuer">Google Cloud</div>
+          <a class="cert-link" href="assets/certificates/Google_Cloud_Cybersecurity.png" target="_blank">View credential ↗</a>
         </div>
+
+        <div class="cert-card">
+          <div class="cyear">GUVI · HCL · AUG 2026</div>
+          <h4>Claude AI in 90 Minutes — Build Your AI Work Assistant</h4>
+          <div class="issuer">M. Arunprakash, Founder &amp; CEO, GUVI Geek Networks</div>
+          <a class="cert-link" href="assets/certificates/Claude_AI_90min_GUVI_HCL.png" target="_blank">View credential ↗</a>
+        </div>
+
+        <div class="cert-card">
+          <div class="cyear">TCS iON · INDIAAI · AUG 2026</div>
+          <h4>YUVA AI For All</h4>
+          <div class="issuer">Mehul Mehta, Global Delivery Head, TCS iON</div>
+          <a class="cert-link" href="assets/certificates/YUVA_AI_For_All_TCS.pdf" target="_blank">View credential ↗</a>
+        </div>
+
+        <div class="cert-card">
+          <div class="cyear">TCS iON · MPIT-CoE · JUL 2026</div>
+          <h4>AI and Cybersecurity Awareness</h4>
+          <div class="issuer">"AI for All" · TCS Foundation partnership</div>
+          <a class="cert-link" href="assets/certificates/AI_and_Cybersecurity_Awareness_TCS.pdf" target="_blank">View credential ↗</a>
+        </div>
+
+        <div class="cert-card">
+          <div class="cyear">TCS iON · MPIT-CoE · AUG 2026</div>
+          <h4>Generative AI Essentials</h4>
+          <div class="issuer">"AI for All" · TCS Foundation partnership</div>
+          <a class="cert-link" href="assets/certificates/Generative_AI_Essentials_TCS.pdf" target="_blank">View credential ↗</a>
+        </div>
+
+        <div class="cert-card">
+          <div class="cyear">SIMPLILEARN SKILLUP · SEP 2025</div>
+          <h4>Introduction to Generative AI Studio</h4>
+          <div class="issuer">Powered by Google Cloud · Krishna Kumar, CEO, Simplilearn</div>
+          <a class="cert-link" href="assets/certificates/Intro_to_Generative_AI_Studio_Simplilearn.pdf" target="_blank">View credential ↗</a>
+        </div>
+
       </div>
     </section>
 
@@ -731,7 +839,7 @@
       </div>
     </section>
 
-    <footer class="credit">Built for Ritesh · portfolio layout inspired by a chat-style dev-portfolio reference</footer>
+    <footer class="credit">Ritesh Yadav · Java &amp; Spring Boot Developer · built with a chat-style dev-portfolio layout</footer>
   </div>
 
   <!-- CHAT DOCK -->
@@ -808,7 +916,7 @@
     { k: ['project','viasta','built','build'], a: "Ritesh's flagship build is Viasta Store — a full-stack e-commerce app with Java, Spring Boot, Spring Data JPA, MySQL, Thymeleaf and Bootstrap, including user management, form validation and email/OTP workflows." },
     { k: ['stack','skills','tech','technolog'], a: "Core stack: Java, Spring Boot, Spring MVC, Spring Data JPA, MySQL, Thymeleaf, HTML/CSS, Bootstrap — plus Python and SQL fundamentals from coursework." },
     { k: ['contact','reach','email','phone','call'], a: "Best ways to reach Ritesh: riteshraosahab2004@gmail.com or +91-9310917165 — both linked in the Contact section below." },
-    { k: ['certif','course','credential'], a: "4 certifications: Introduction to AI (Google/Coursera), Crash Course on Python (Google/Coursera), Python Essentials 1 (Cisco), and Getting Started with AI (IBM SkillsBuild)." },
+    { k: ['certif','course','credential'], a: "20 credentials in total: 10 standalone certifications (Google Cloud, Google/Coursera, Cisco, GUVI/HCL, TCS iON, Simplilearn) plus a completed 9-course IBM SkillsBuild learning path — Generative AI in Action — covering LLMs, prompting, problem solving and generative AI coding, capped with its badge." },
     { k: ['available','hire','fresher','fit','work'], a: "Yes — Ritesh is a final-stretch CSE undergrad (2023–2027) actively looking for an entry-level Java Developer / Software Developer role, open to relocation." },
     { k: ['education','college','degree','cgpa','percentage'], a: "B.Tech in CSE at School of Management Sciences, Lucknow (AKTU), 2023–2027, currently at 72%." },
     { k: ['experience','training','intern'], a: "45 days of hands-on Java Spring Boot training at Techpile Technology (Jun–Jul 2026), plus a 30-hour ML & Deep Learning program with Amigo India (Feb 2026)." },
